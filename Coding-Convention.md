@@ -87,9 +87,14 @@
 
 * Domain이름 + Controller
 
+ex) UserController
+
 ## Application Service
 
-* Domain이름 + 행위 + Service
+* Domain이름 + (자원) + 행위 + Service
+
+ex ) UserInfoGetService, UserNicknameUpdateService, UserDeleteService
+
 * 행위 네이밍
     * 조회 : Get
     * 수정 : Update
@@ -101,6 +106,9 @@
 ## Domain Service
 
 * 도메인 + 행위에 대한 역할(er)
+
+ex ) UserReader, UserModifier, UserAppender
+
 * 행위에 대한 역할
     * 조회 : Reader
     * 수정 : Modifier
@@ -110,6 +118,30 @@
     ...
 
 # 메소드 네이밍
+
+## Controller
+
+* http method + domain 이름 + (자원)
+
+ex) getTodo, getTodoPregress, postTodo
+
+## Application Service
+
+* 조회 : get + Domain이름 + (자원)
+* 수정 : update + Domain이름 + (자원)
+* 삭제 : delete + Domain이름 + (자원)
+* 생성 : create + Domain이름 + (자원)
+
+ex ) getUserInfo()
+
+## Domain Service
+
+* 조회 : read + Domain이름 + (자원)
+* 수정 : modify + Domain이름 + (자원)
+* 삭제 : remove + Domain이름 + (자원)
+* 생성 : append + Domain이름 + (자원)
+
+ex ) readUser(), modifyUserNickname()
 
 
 
