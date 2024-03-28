@@ -90,7 +90,9 @@ testImplementation("io.mockk:mockk:${mockkVersion}") // mockk
 
 ### 사용 방법
 
-mockk를 사용하는 방법은 객체를 mocking, 그리고 특정 메소드 호출에 대한 반환값 지정하면 된다.
+자세한 사용 방법은 mockk 공식 문서를 통해 확인하면 된다. 
+
+공식 문서 : https://mockk.io/
 
 #### mocking
 
@@ -100,6 +102,20 @@ mockk에서 제공하는 inline 메소드인 mockk를 통해 객체를 mocking �
 val userReader = mockk<UserReader>() // 제네릭 활용
 val userReader : UserReader = mockk() // 타입 직접 명시
 ```
+
+#### 반환 값 명시
+
+mockk에서는 every를 통해 반환 값을 지정해줄 수 있다.
+
+```
+val userReader = mockk<UserReader>() // 제네릭 활용
+
+val user = ...
+
+every { userReader.readByUserId(any()) } returns user
+```
+
+
 
 ## FixtureMonkey
 
