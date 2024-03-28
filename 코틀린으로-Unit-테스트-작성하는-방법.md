@@ -121,11 +121,13 @@ every { userReader.readByUserId(any()) } returns user
 이때 만약 메소드 호출은 있지만 반환값이 없는 경우 every를 통해 해당 메소드가 mockk()를 반환하도록 명시해주거나 객체를 mocking 할 때, mockk 메소드에 relaxed=true를 명시해줘야 한다.
 
 ```
+// 반환값 명시
 val pathHistoryAppender = mockk<PathHistoryAppender>()
-every { pathHistoryAppender.appendHistory(pathHistory)} returns mockk() // 반환값 명시
+every { pathHistoryAppender.appendHistory(pathHistory)} returns mockk()
 
 
-val pathHistoryAppender = mockk<PathHistoryAppender>(relaxed = true) // relaxed 설정
+// relaxed 설정
+val pathHistoryAppender = mockk<PathHistoryAppender>(relaxed = true) 
 
 ```
 
