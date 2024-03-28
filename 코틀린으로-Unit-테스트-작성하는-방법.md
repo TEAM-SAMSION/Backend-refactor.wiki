@@ -69,7 +69,7 @@ class UserAuthorityGetServiceTest: BehaviorSpec({
         `when`("정상적으로 요청하면"){
             val response = userAuthorityGetService.getUserAuthority()
             then("요청한 사용자의 권한을 반환한다."){
-                response.authority shouldBe userAuthority.authority
+                response.authority shouldBe userAuthority.authority // assertions
             }
         }
     }
@@ -78,6 +78,28 @@ class UserAuthorityGetServiceTest: BehaviorSpec({
 
 ## Mockk
 
+테스트 코드를 작성하다보면 mock 객체를 활용해서 특정 클래스의 반환 값을 지정해줘야할 때가 있다. 이때 mockk를 활용하면 된다.
+
+Mockk는 자바에서의 Mockito와 비슷한 라이브러리다.
+
+### gradle
+
+```
+testImplementation("io.mockk:mockk:${mockkVersion}") // mockk
+```
+
+### 사용 방법
+
+mockk를 사용하는 방법은 객체를 mocking, 그리고 특정 메소드 호출에 대한 반환값 지정하면 된다.
+
+#### mocking
+
+mockk에서 제공하는 inline 메소드인 mockk를 통해 객체를 mocking 할 수 있다. 또한 mockk() 메소드를 사용할 때, 대상 객체의 타입을 mockk() 메소드에 제네릭을 통해 지정해주거나 변수에 타입을 명시해주면 된다.
+
+```kotlin
+val userReader = mockk<UserReader>() // 제네릭 활용
+val userReader : UserReader = mockk() // 타입 직접 명시
+```
 
 ## FixtureMonkey
 
