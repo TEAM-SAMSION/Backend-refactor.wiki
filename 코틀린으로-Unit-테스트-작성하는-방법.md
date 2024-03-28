@@ -98,12 +98,13 @@ testImplementation("io.mockk:mockk:${mockkVersion}") // mockk
 
 mockk에서 제공하는 inline 메소드인 mockk를 통해 객체를 mocking 할 수 있다. 또한 mockk() 메소드를 사용할 때, 대상 객체의 타입을 mockk() 메소드에 제네릭을 통해 지정해주거나 변수에 타입을 명시해주면 된다.
 
+
 ```kotlin
 val userReader = mockk<UserReader>() // 제네릭 활용
 val userReader : UserReader = mockk() // 타입 직접 명시
 ```
 
-#### 반환 값 명시
+#### every
 
 mockk에서는 every를 통해 반환 값을 지정해줄 수 있다.
 
@@ -115,6 +116,24 @@ val user = ...
 every { userReader.readByUserId(any()) } returns user
 ```
 
+이때 만약 메소드 호출은 있지만 반환값이 없는 경우 every를 통해 해당 메소드가 mockk()를 반환하도록 명시해주거나 객체를 mocking 할 때, mockk 메소드에 relaxed=true를 명시해줘야 한다.
+
+```
+val pathHistoryAppender = mockk<PathHistoryAppender>()
+every { pathHistoryAppender.appendHistory(pathHistory)} returns mockk() // 반환값 명시
+
+
+val pathHistoryAppender = mockk<PathHistoryAppender>(relaxed = true) // relaxed 설정
+
+```
+
+#### verify
+
+verify를 통해 행위에 대해서 검증할 수 있다. 예를 들어 save 메소드가 정상적으로 호출이 되었는지, 호출된 횟수가 정확한지, 아니면 호출되지 않았는지 검증할 수 있다.
+
+```
+verify(exactly = 1) { pathHistoryAppender.appendHistory(pathHistory) }
+```
 
 
 ## FixtureMonkey
