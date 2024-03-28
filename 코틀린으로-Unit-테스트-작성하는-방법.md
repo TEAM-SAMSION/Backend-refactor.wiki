@@ -62,8 +62,8 @@ class UserAuthorityGetServiceTest: BehaviorSpec({
     val userAuthorityGetService = UserAuthorityGetService(userReader, userUtils)
 
     given("사용자의 권한을 조회를 "){
-        val userId : Long = FixtureMonkeyUtils.getJavaTypeBasedFixtureMonkey().giveMeOne()
-        val user: User = FixtureMonkeyUtils.getKotlinBasedFixtureMonkey().giveMeOne()
+        val userId : Long = 1
+        val user: User = User(userId, ...)
         every { userUtils.getIdFromAccessUser() } returns userId
         every { userReader.readByUserId(userId) } returns user
         `when`("정상적으로 요청하면"){
@@ -137,4 +137,12 @@ verify(exactly = 1) { pathHistoryAppender.appendHistory(pathHistory) }
 
 
 ## FixtureMonkey
+
+fixture monkey도 코틀린을 통해 간편해졌다.
+
+기존 임의의 값을 가지는 인스턴스를 생성할 때, 타입을 명시해줬는데, 코틀린 버전의 fixture monkey를 사용하면 타입 명시 없이도 인스턴스 생성이 가능하다. 그 대신에 변수 선언시 타입은 명시해줘야 한다.
+
+```
+val user: User = FixtureMonkey.create().giveMeOne() // 메소드에 타입 명시 x
+```
 
