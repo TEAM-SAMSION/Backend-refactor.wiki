@@ -144,5 +144,13 @@ ex ) getUserInfo()
 ex ) readUser(), modifyUserNickname()
 
 
+## mapper
 
+### Application 계층 Mapper
+
+* 도메인 + Mapper
+
+### Infrastructure 계층 Mapper
+
+* 도메인 + PersistenceMapper
 
