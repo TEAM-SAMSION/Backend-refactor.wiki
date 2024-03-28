@@ -16,6 +16,8 @@ Kotest는 여러개의 하위 프로젝트로 나뉘어 관리되고 있다.
 
 Kotest는 junit 기반으로 작성되어 있다.
 
+공식 문서 : https://kotest.io/
+
 ### gradle
 
 Kotest를 사용하기 위해 gradle 의존성을 추가해줘야 한다.
