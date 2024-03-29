@@ -8,7 +8,7 @@
 
 ### **Null Safety**
 
-Java를 사용하다 보면 **NullPointException**을 자주 만나게 된다. Java는 Nullable을 표현하는 타입 시스템이 없기 때문에, 개발자가 직접 Null 여부를 체크해야 한다. 그러나 Kotlin에서는 모든 변수를 not-null로 정의하기 때문에 자바 버그의 일반적인 원인인 Null 포인터 예외를 방지하는 데 도움이 된다. 
+Java를 사용하다 보면 **NullPointException**을 자주 만나게 된다. Java는 Nullable을 표현하는 타입 시스템이 없기 때문에, 개발자가 직접 Null 여부를 체크해야 한다. 그러나 Kotlin에서는 모든 변수를 Not Null로 정의하기 때문에 자바 버그의 일반적인 원인인 Null 포인터 예외를 방지하는 데 도움이 된다. 
 
 실제로 Kotlin에서 다음과 같이 코드를 작성하면 컴파일 에러가 발생한다.
 
