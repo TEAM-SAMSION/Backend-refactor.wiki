@@ -60,7 +60,7 @@ Kotlin에서는 매개변수가 하나일 경우 표기를 생략하고 `it`이�
 
 4️⃣ **Getter/Setter**
 
-Kotlin에서는 객체 프로퍼티에 대하여 val이 선언되어 있을 경우 getter를, var가 선언되어 있다면 getter/setter를 자동 생성해 준다. 추가적으로 Data Class를 활용한다면, getter/setter 외에 equals와 hashCode까지 자동으로 생성해 준다. 따라서 Kotlin에서는 롬복을 쓸 이유가 없다. @Getter @Setter @Data 등의 어노테이션이 이미 코틀린 언어 자체에 내장되어 있기 때문이다. 
+Kotlin에서는 객체 프로퍼티에 대하여 val이 선언되어 있을 경우 getter를, var가 선언되어 있다면 getter/setter를 자동 생성해 준다. 추가적으로 Data Class를 활용한다면, getter/setter 외에 equals와 hashCode까지 자동으로 생성해 준다. 따라서 Kotlin에서는 롬복을 쓸 이유가 없다. @Getter @Setter @Data 등의 어노테이션이 이미 Kotlin 자체에 내장되어 있기 때문이다. 
 
 ## Java
 
