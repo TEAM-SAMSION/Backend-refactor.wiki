@@ -31,7 +31,7 @@ val name: String = null
     }
 ```
 
-Kotlin에서는 Optional 대신 엘비스 연산자와 ? 를 사용해 좀 더 직관적인 코드를 작성할 수 있다. 
+Kotlin에서는 Optional 대신 엘비스 연산자와 ? 기호 를 사용해 좀 더 직관적인 코드를 작성할 수 있다. 
 
 ### **Simplicity**
 
