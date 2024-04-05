@@ -60,11 +60,22 @@ JPA라는 기술은 스프링 진영에서 많이 사용하고 바뀔 수 없는
 |domain| 비즈니스 로직을 담당하는 계층, service, model, repository로 이뤄져 있으며, 외부 기술 없이 순수 자바 코드로만 이뤄져 있음|
 |infrastructure| jpa와 같이 구현 기술을 사용하는 계층|
 
+## DDD 계층에서 사용하는 기술
+
+또한 DDD를 따라간다면 각 계층에서 사용하는 기술이 정해지게 된다.
+
+|계층|설명|
+|-|-|
+|presentation|spring web|
+|application| spring Transaction|
+|domain| x |
+|infrastructure| JPA, webclient...|
+
 ## DDD를 멀티모듈로 가져와보자
 
-현 프로젝트에서는 멀티 모듈을 통해 패키지 구조를 정의하고 있다.
+멀티 모듈 환경에 DDD를 도입한다면 앞서 말한 계층간의 구조를 패키지가 아닌 모듈 관계로 설정할 수 있으면, 각 모듈에서 사용할 수 있는 기술들을 제한할 수 있기에 멀티모듈 형식을 가져갈려 한다.
 
-멀티 모듈 환경에 DDD를 도입하여 아래와 같은 모듈을 구성해보았다.
+멀티모듈을 이용한 DDD 구조는 다음과 같다.
 
 ```
 .
@@ -74,7 +85,11 @@ JPA라는 기술은 스프링 진영에서 많이 사용하고 바뀔 수 없는
 └── Infra-Module # 외부 데이터베이스 연결, API 호출을 담당하는 모듈
 ```
 
-이렇게 (Presentation, Application)을 가지는 Api-Module, Domain 계층을 가지는 Domain-Module, 마지막으로 Infrastructure 계층을 가지는 Infra-Module로 구성하였다. 이를 통해 Api-Module와 Domain-Module에서 JPA 의존성을 가지지 않고 구성할 수 있게 됐다. 즉, 각 계층에서 사용하는 기술들을 제약할 수 있게 되었다. 또한 모듈간 의존관계 설정을 통해서 계층 의존이 역전되는 상황을 방지할 수 있게 되었다.
+이렇게 (Presentation, Application)을 가지는 Api-Module, Domain 계층을 가지는 Domain-Module, 마지막으로 Infrastructure 계층을 가지는 Infra-Module로 구성하였다. 
+
+이를 통해 Api-Module와 Domain-Module에서 JPA 의존성을 가지지 않고 구성할 수 있게 됐다. 
+
+즉, 각 계층에서 사용하는 기술들을 제약할 수 있게 되었다. 또한 모듈간 의존관계 설정을 통해서 계층 의존이 역전되는 상황을 방지할 수 있게 되었다.
 
 
 
