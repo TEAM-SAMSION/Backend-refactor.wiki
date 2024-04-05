@@ -17,3 +17,19 @@ DDD의 계층은 presentation, application, domain, infrastructure 계층으로 
 | 응용  (application)            | 사용자가 요청한 기능을 실행한다. 업무 로직을 직접 구현하지 않으며 도메인 계층을 조합해서 기능을 실행한다.               |
 | 도메인 (domain)            | 시스템이 제공할 도메인 규칙을 구현한다.                                                     |
 | 인프라스트럭처 (infrastructure)        | 데이터베이스나 메시징 시스템과 같은 외부 시스템과의 연동을 처리한다.                                     |
+
+
+
+우선 presentation 계층과 application 계층은 평소에 생각하는 Controller와 Service가 위치하는게 맞다.
+
+그러면 domain 계층과 infrastructure 계층은 어디에 사용하고 어떻게 구성해야할까?
+
+
+## Domain 계층
+
+도메인 계층을 "시스템이 제공할 도메인 규칙을 구현한다."으로 설명하고 있다. 도메인 규칙이라는게 무엇일까? 우선 나는 이 도메인 규칙이라는 것을 **비즈니스 로직** 이라고 생각했다.
+
+비즈니스 로직하면 Service가 떠오를 것이다. 맞다. 대부분의 비즈니스 로직은 Service에서 처리한다. 그렇다면 application 계층과 domain 계층 모두 Service가 존재하는 하는것인가라는 의문이 들 수 있다.
+
+나는 둘 다 존재해야 한다고 생각한다.
+
