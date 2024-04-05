@@ -2,56 +2,37 @@
 
 ```
 .
-├── Api-Module # 스프링 실행과 presentation 계층을 담당하는 모듈
-├── Common-Module # 공통 클래스를 포함하는 모듈
-├── Domain-Module/ # 도메인들을 포함하는 모듈
-│   ├── Todo-Module/ # 하나의 도메인 모듈
-│   │   ├── Todo-Application
-│   │   ├── Todo-Domain
-│   │   └── Todo-Infrastructure
-│   └── User-Module/
-│       ├── User-Application
-│       ├── User-Domain
-│       └── User-Infrastructure    
-└── ...
+├── Api-Module # 스프링 실행과 presentation, application 계층을 담당하는 모듈
+├── Common-Module
+├── Domain-Module # 도메인들을 포함하는 모듈  
+└── Infra-Module # 외부 데이터베이스 연결, API 호출을 담당하는 모듈
 ```
 
 
 # 패키지
 
-## Presentation 계층
+## Api-Module(presentation,application 계층)
 
 ```
 .
 └── Api-Module/
     └── src/
         └── main/
-            └── java/
+            └── kotlin/
                 └── com/
                     └── pawith/
-                        ├── global/
-                        │   └── security
+                        ├── global
                         └── domain/
-                            ├── todo/
-                            │   └── controller
-                            └── user/
-                                └── controller
+                            ├── user/
+                            │   ├── presentation
+                            │   └── application
+                            └── todo/
+                                ├── presentation
+                                └── application
+
 ```
 
-## Application 계층
-
-```
-.
-└── com/
-    └── pawith/
-        └── application/
-            ├── dto
-            ├── service
-            ├── mapper
-            └── handler # 이벤트 처리용 패키지   
-```
-
-## Domain 계층
+## Domain-Module 계층
 
 
 ```
