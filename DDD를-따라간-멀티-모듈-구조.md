@@ -7,7 +7,9 @@
 
 ## DDD는 어떤 계층 구조를 가질까??
 
-DDD의 계층은 presentation, application, domain, infrastructure 계층으로 구성되어있다. 이 계층을 대부분 Controller, service, (entity, repository), ? 로 생각할 것이다. 하지만 각 계층에 대한 설명을 보면 앞선 생각은 반은 맞고 반은 틀린것이다.
+DDD의 계층은 presentation, application, domain, infrastructure 계층으로 구성되어있다.
+
+ 이 계층을 대부분 Controller, service, (entity, repository), ? 로 생각할 것이다. 하지만 각 계층에 대한 설명을 보면 앞선 생각은 반은 맞고 반은 틀린것이다.
 
 | 영역              | 설명                                                                         |
 |-----------------|----------------------------------------------------------------------------|
